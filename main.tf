@@ -27,14 +27,14 @@ resource "aws_efs_file_system" "this" {
   provisioned_throughput_in_mibps = var.throughput_mode == "provisioned" ? var.provisioned_throughput_in_mibps : null
 
   dynamic "lifecycle_policy" {
-    for_each = var.lifecycle_policy != null && var.lifecycle_policy.transition_to_ia != null ? [1] : []
+    for_each = try(var.lifecycle_policy.transition_to_ia, null) != null ? [1] : []
     content {
       transition_to_ia = var.lifecycle_policy.transition_to_ia
     }
   }
 
   dynamic "lifecycle_policy" {
-    for_each = var.lifecycle_policy != null && var.lifecycle_policy.transition_to_primary_storage_class != null ? [1] : []
+    for_each = try(var.lifecycle_policy.transition_to_primary_storage_class, null) != null ? [1] : []
     content {
       transition_to_primary_storage_class = var.lifecycle_policy.transition_to_primary_storage_class
     }
