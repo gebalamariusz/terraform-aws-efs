@@ -1,4 +1,10 @@
-# terraform-aws-efs
+# AWS EFS Terraform Module
+
+[![Terraform Registry](https://img.shields.io/badge/Terraform%20Registry-gebalamariusz%2Fefs%2Faws-blue?logo=terraform)](https://registry.terraform.io/modules/gebalamariusz/efs/aws)
+[![CI](https://github.com/gebalamariusz/terraform-aws-efs/actions/workflows/ci.yml/badge.svg)](https://github.com/gebalamariusz/terraform-aws-efs/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/gebalamariusz/terraform-aws-efs?display_name=tag&sort=semver)](https://github.com/gebalamariusz/terraform-aws-efs/releases)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.7-purple.svg)](https://www.terraform.io/)
 
 Terraform module to create EFS file systems with mount targets and access points.
 
@@ -12,12 +18,13 @@ This module is designed to work seamlessly with [terraform-aws-subnets](https://
 - Lifecycle policies for cost optimization
 - Automatic backup support
 - Configurable performance and throughput modes
+- Consistent naming and tagging conventions
 
 ## Usage
 
 ### Basic usage
 
-```hcl
+\`\`\`hcl
 module "efs" {
   source  = "gebalamariusz/efs/aws"
   version = "~> 1.0"
@@ -30,11 +37,11 @@ module "efs" {
 
   tags = var.tags
 }
-```
+\`\`\`
 
 ### With access point for ECS
 
-```hcl
+\`\`\`hcl
 module "efs" {
   source  = "gebalamariusz/efs/aws"
   version = "~> 1.0"
@@ -64,11 +71,11 @@ module "efs" {
 
   tags = var.tags
 }
-```
+\`\`\`
 
 ### With lifecycle policy
 
-```hcl
+\`\`\`hcl
 module "efs" {
   source  = "gebalamariusz/efs/aws"
   version = "~> 1.0"
@@ -86,25 +93,25 @@ module "efs" {
 
   tags = var.tags
 }
-```
+\`\`\`
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| name | Name for the EFS file system | `string` | n/a | yes |
-| subnet_ids | List of subnet IDs for mount targets | `list(string)` | n/a | yes |
-| security_group_ids | List of security group IDs for mount targets | `list(string)` | n/a | yes |
-| environment | Environment name | `string` | `""` | no |
-| encrypted | Enable encryption | `bool` | `true` | no |
-| kms_key_id | KMS key ID for encryption | `string` | `null` | no |
-| performance_mode | Performance mode (generalPurpose, maxIO) | `string` | `"generalPurpose"` | no |
-| throughput_mode | Throughput mode (bursting, provisioned, elastic) | `string` | `"bursting"` | no |
-| provisioned_throughput_in_mibps | Provisioned throughput (when mode is provisioned) | `number` | `null` | no |
-| lifecycle_policy | Lifecycle policy for IA transition | `object` | `null` | no |
-| access_points | Map of access points to create | `map(object)` | `{}` | no |
-| enable_backup | Enable automatic backups | `bool` | `true` | no |
-| tags | Additional tags | `map(string)` | `{}` | no |
+| name | Name for the EFS file system | \`string\` | n/a | yes |
+| subnet_ids | List of subnet IDs for mount targets | \`list(string)\` | n/a | yes |
+| security_group_ids | List of security group IDs for mount targets | \`list(string)\` | n/a | yes |
+| environment | Environment name | \`string\` | \`""\` | no |
+| encrypted | Enable encryption | \`bool\` | \`true\` | no |
+| kms_key_id | KMS key ID for encryption | \`string\` | \`null\` | no |
+| performance_mode | Performance mode (generalPurpose, maxIO) | \`string\` | \`"generalPurpose"\` | no |
+| throughput_mode | Throughput mode (bursting, provisioned, elastic) | \`string\` | \`"bursting"\` | no |
+| provisioned_throughput_in_mibps | Provisioned throughput (when mode is provisioned) | \`number\` | \`null\` | no |
+| lifecycle_policy | Lifecycle policy for IA transition | \`object\` | \`null\` | no |
+| access_points | Map of access points to create | \`map(object)\` | \`{}\` | no |
+| enable_backup | Enable automatic backups | \`bool\` | \`true\` | no |
+| tags | Additional tags | \`map(string)\` | \`{}\` | no |
 
 ## Outputs
 

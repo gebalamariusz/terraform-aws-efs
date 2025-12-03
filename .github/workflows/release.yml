@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: |
+            ## Usage
+
+            ```hcl
+            module "efs" {
+              source  = "gebalamariusz/efs/aws"
+              version = "${{ github.ref_name }}"
+
+              name               = "my-app"
+              subnet_ids         = ["subnet-xxx"]
+              security_group_ids = ["sg-xxx"]
+
+              access_points = {
+                "app" = {
+                  posix_user = {
+                    uid = 1000
+                    gid = 1000
+                  }
+                  root_directory = {
+                    path = "/app"
+                  }
+                }
+              }
+            }
+            ```
+
+            ## Documentation
+
+            See [README.md](https://github.com/gebalamariusz/terraform-aws-efs/blob/${{ github.ref_name }}/README.md) for full documentation.
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
